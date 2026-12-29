@@ -12,6 +12,20 @@ String _newDeviceEventId() {
 
 final _deviceDates = DeviceDates();
 
+// EventKit can only verify writes inside its snapshot window. Check before
+// recording a pending insertion, which would otherwise block later exports.
+bool _inCalendarWriteWindow(Obj snapshot, Obj event) {
+  final start = snapshot['writeStartMs'], end = snapshot['writeEndMs'];
+  if (start == null && end == null) return true;
+  if (start is! int || end is! int) return false;
+  // All-day values are local civil dates with an exclusive end date.
+  int instant(dynamic value) =>
+      value is int
+          ? value
+          : DateTime.parse(value as String).millisecondsSinceEpoch;
+  return instant(event['start']) >= start && instant(event['end']) <= end;
+}
+
 Obj _deviceSource(Obj row) => {
   for (final field in ['sourceUid', 'marker', 'zone', 'endZone'])
     field: row[field] ?? '',
@@ -382,17 +396,19 @@ class _DeviceCalendarDialogState extends State<_DeviceCalendarDialog> {
                                         (v) =>
                                             refresh(() => origins = v == true),
                                   ),
-                                CheckboxListTile(
-                                  key: const ValueKey('auto-deletions'),
-                                  value: deletions,
-                                  title: const Text('传播已核实的删除'),
-                                  subtitle: const Text(
-                                    '可能删除账号日程或已授权日历中的原件。仅列表缺失时不删除。',
+                                if (!_appleHost)
+                                  CheckboxListTile(
+                                    key: const ValueKey('auto-deletions'),
+                                    value: deletions,
+                                    title: const Text('传播已核实的删除'),
+                                    subtitle: const Text(
+                                      '可能删除账号日程或已授权日历中的原件。仅列表缺失时不删除。',
+                                    ),
+                                    onChanged:
+                                        (v) => refresh(
+                                          () => deletions = v == true,
+                                        ),
                                   ),
-                                  onChanged:
-                                      (v) =>
-                                          refresh(() => deletions = v == true),
-                                ),
                                 const Text(
                                   '仅限同一设备时区的合成测试。支持标题、日期、时间、地点和说明。全天结束日不含当天。循环与例外、邀请、任务、取消状态和系统提醒不自动复制。起止含秒或毫秒的日程将被跳过。请保持步调在前台。',
                                 ),
@@ -1221,6 +1237,10 @@ class _DeviceCalendarDialogState extends State<_DeviceCalendarDialog> {
           pending++;
           continue;
         }
+        if (!_inCalendarWriteWindow(snapshot, local)) {
+          skipped++;
+          continue;
+        }
         checkCurrent();
         // LOCAL calendars often lack a UID. Never grant automatic or
         // deletion authority to a numeric ID. Ask about this exact edit.
@@ -1304,7 +1324,7 @@ class _DeviceCalendarDialogState extends State<_DeviceCalendarDialog> {
       for (final item in data) {
         if (foreign.contains(item['device_uid'])) continue;
         final event = _writeableSchedule(item);
-        if (event == null) {
+        if (event == null || !_inCalendarWriteWindow(snapshot, event)) {
           if (item['d'] != null && !mappings.containsKey(item['device_uid']))
             skipped++;
           continue;
@@ -1440,7 +1460,7 @@ class _DeviceCalendarDialogState extends State<_DeviceCalendarDialog> {
     canPop: !busy,
     child: AlertDialog(
       scrollable: true,
-      title: const Text('手机日历'),
+      title: Text(_appleHost ? '系统日历' : '手机日历'),
       content: SizedBox(
         width: 420,
         child: Column(
@@ -1516,8 +1536,10 @@ class _DeviceCalendarDialogState extends State<_DeviceCalendarDialog> {
                 _ledger != null &&
                 !_ledger!.writebackHalted &&
                 calendars.isNotEmpty) ...[
-              const Text(
-                '将手机日历同步到所有已登录步调的设备，不改动原日历。后台同步由系统安排；若步调被系统关闭，再次打开会继续同步，遇到冲突时请核对。',
+              Text(
+                _appleHost
+                    ? '将所选日历同步到步调账号。请保持应用在前台，系统日历的删除不会自动传播。'
+                    : '将手机日历同步到所有已登录步调的设备，不改动原日历。后台同步由系统安排；若步调被系统关闭，再次打开会继续同步，遇到冲突时请核对。',
               ),
               if (!widget.owner._cloud.scheduleCutoverActive)
                 const Text('第一次连接后，其他设备也请使用最新版步调。'),

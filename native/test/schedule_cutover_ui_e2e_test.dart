@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,6 +70,12 @@ void _exerciseSchedule(
         ? '两来源到一目标经 #69 HTTPS 的双向往返（合成系统日历）'
         : '双 Flutter 界面直连真实 #69 HTTPS 服务端：UI 点击升级旧日历数据、另一端自动切换无卡死、切后双向增改日程与倒数日及跨账号隔离',
     (tester) async {
+      if (phoneCase) {
+        // This fixture models Android, including verified deletion receipts
+        // and removeLinked. EventKit deliberately exposes neither operation.
+        debugDefaultTargetPlatformOverride = TargetPlatform.android;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      }
       final network = _RealHttpOverrides();
       await HttpOverrides.runWithHttpOverrides(() async {
         final dir =

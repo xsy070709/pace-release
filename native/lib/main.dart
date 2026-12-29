@@ -184,7 +184,8 @@ Future<void> main(List<String> args) async {
       initial: await readCalendar(file),
       store: file,
       preferencesFile: File('${dir.path}/workspace-ui.json'),
-      assistant: LocalAssistantClient('${dir.path}/assistant'),
+      assistant:
+          _appleHost ? null : LocalAssistantClient('${dir.path}/assistant'),
       openAssistant: openAssistant,
       calendarWake: calendarWake,
       firstRun: firstRun,
@@ -208,10 +209,13 @@ Future<bool> _emptyFirstRunDirectory(Directory dir) async {
   }
 }
 
+bool get _appleHost => !_androidHost && (Platform.isIOS || Platform.isMacOS);
+
 bool desktopLayout(BuildContext context) =>
     _androidHost
         ? _tabletWindow(context)
-        : Platform.isWindows && MediaQuery.sizeOf(context).width >= 720;
+        : (Platform.isWindows || Platform.isMacOS) &&
+            MediaQuery.sizeOf(context).width >= 720;
 
 bool shortLandscape(BuildContext context) {
   final size = MediaQuery.sizeOf(context);

@@ -32,6 +32,7 @@ class Phone {
   };
   final calls = <String>[], reads = <String>[], writes = <String>[];
   final unavailable = <String>{};
+  Obj writeWindow = {};
   bool allowWrite = true, loseInsertReceipt = false;
   String? insertFailure;
   List<Obj> calendars = [for (final row in sources) Obj.from(row)];
@@ -55,7 +56,7 @@ class Phone {
             message: 'private-account',
           );
         }
-        return {'events': rows[id], 'skipped': 0};
+        return {'events': rows[id], 'skipped': 0, ...writeWindow};
       case 'update':
         if (args['before']['sourceUid'] == '' &&
             args['before']['marker'] == '' &&
@@ -127,6 +128,48 @@ Future<void> waitFor(WidgetTester t, String summary) async {
 }
 
 void main() {
+  for (final allDay in [false, true]) {
+    testWidgets('EventKit 超窗写入不留待写记录，仍可写入边界日程 allDay=$allDay', (t) async {
+      final phone =
+          Phone()
+            ..writeWindow = {
+              'writeStartMs': DateTime(2027, 1, 1).millisecondsSinceEpoch,
+              'writeEndMs': DateTime(2027, 1, 2).millisecondsSinceEpoch,
+            };
+      final state = await open(t, phone);
+      await tap(t, 'read-a', key: true);
+      await tap(t, '读取并同步');
+      final d = dayOf('2027-01-01');
+      state.data.single.addAll({'d': d + 1, 'endDay': d + 2});
+      for (final offset in [-1, 1, 0]) {
+        state.data.add({
+          ...state.fresh(),
+          'id': ++state.seq,
+          't': '日程$offset',
+          'd': d + offset,
+          if (allDay) ...{
+            'all_day': true,
+            'endDay': d + offset + 1,
+          } else ...{
+            's': 0,
+            'e': 1440,
+          },
+        });
+      }
+      await tap(t, '写入手机日历');
+      await tap(t, 'target-a', key: true);
+      await tap(t, '继续');
+      expect(phone.writes, ['insert-a']);
+      expect(phone.rows['a']!.last['title'], '日程0');
+      expect(state.data[1]['device_uid'], isNull);
+      expect(state.data[2]['device_uid'], isNull);
+      final links = state.deviceCalendars['a'] as Map;
+      expect(links, hasLength(2));
+      expect(links.values.every((row) => row['id'] != null), isTrue);
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+
   testWidgets(
     'three independent overlapping calendar events are imported and not duplicated',
     (t) async {

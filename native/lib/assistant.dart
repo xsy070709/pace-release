@@ -1672,6 +1672,9 @@ class _AssistantState extends State<_Assistant> {
 
   @override
   Widget build(BuildContext context) {
+    if (_appleHost && client == null && app.widget.store != null) {
+      return const Center(child: Text('当前 Apple 开发版尚未接入助手。'));
+    }
     final palette = _visual;
     final base = Theme.of(context);
     return Theme(

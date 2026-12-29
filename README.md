@@ -15,8 +15,8 @@
 | --- | --- | --- |
 | Android（ARM64） | [APK 下载](https://github.com/xsy070709/pace-release/releases/download/v0.7.4/PACE-Android-arm64-0.7.4.apk) | 0.7.4 正式包 |
 | Windows（x64） | [安装程序下载](https://github.com/xsy070709/pace-release/releases/download/v0.7.4/PACE-Windows-x64-0.7.4-Setup.exe) | 0.7.4 正式包，暂未商业签名 |
-| macOS（Apple Silicon / Intel） | 后续开发中 | 暂无正式安装包 |
-| iOS | 后续开发中 | 暂无正式 IPA |
+| macOS（Apple Silicon / Intel） | 开发工程已支持，待签名与分发包 | 暂无正式安装包 |
+| iOS | 开发工程已支持，待真机签名与分发 | 暂无正式 IPA |
 
 从 Releases 下载，不要使用来源不明的第三方安装包。已有 Android/Windows 用户可用同签名包覆盖升级。SHA-256 校验文件与安装包一同提供。
 

@@ -2289,7 +2289,7 @@ class _CloudDialogState extends State<_CloudDialog> {
                         onPressed: decision(() => _confirmLegacyNotes(session)),
                         child: const Text('将本机旧笔记加入账号'),
                       ),
-                    if (Platform.isAndroid) ...[
+                    if (Platform.isAndroid || _appleHost) ...[
                       const SizedBox(height: 12),
                       FilledButton.icon(
                         onPressed: decision(
@@ -2299,7 +2299,7 @@ class _CloudDialogState extends State<_CloudDialog> {
                           )),
                         ),
                         icon: const Icon(Icons.event_available_outlined),
-                        label: const Text('连接手机日历'),
+                        label: Text(_appleHost ? '连接系统日历' : '连接手机日历'),
                       ),
                     ],
                     if (account.canMigrateSchedule &&

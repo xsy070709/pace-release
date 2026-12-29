@@ -641,6 +641,7 @@ class _PhoneRound {
       }
       final canWrite =
           writable &&
+          _inCalendarWriteWindow(snapshotData, wanted) &&
           remoteAction?.kind == DeviceCalendarActionKind.updateTargetFromCloud;
       final diverged =
           !sameSyncValue(base, wanted) && !sameSyncValue(phone, base);
@@ -727,7 +728,8 @@ class _PhoneRound {
       if (rec == null || rec.deleted || ledger.linkForCloudId(rec.id) != null)
         continue;
       final event = toPhone(local);
-      if (event == null) continue;
+      if (event == null || !_inCalendarWriteWindow(snapshotData, event))
+        continue;
       // Importing an existing unbound target original or exporting the
       // indistinguishable cloud row would make two records. Hold this pair
       // without assuming titles or times are identities.

@@ -332,7 +332,8 @@ extension OverviewViews on PaceState {
     final scale = MediaQuery.textScalerOf(context);
     // Reserve both title glyphs and every icon's tap target. The filled
     // button adds 34 dp padding, a 17 dp icon and a gap to its label.
-    final otherIcons = 2 + (settings ? 1 : 0) + (_androidHost ? 1 : 0);
+    final showCalendar = _androidHost || _appleHost;
+    final otherIcons = 2 + (settings ? 1 : 0) + (showCalendar ? 1 : 0);
     final titleWidth = 2 * scale.scale(_WorkspaceType.page.fontSize!);
     final actionWidth = 34 + 17 + 8 + 4 * scale.scale(14);
     final compact =
@@ -344,9 +345,9 @@ extension OverviewViews on PaceState {
                 actionWidth;
     final actions = <Widget>[
       cloudButton(),
-      if (_androidHost)
+      if (showCalendar)
         IconButton(
-          tooltip: '手机日历',
+          tooltip: _androidHost ? '手机日历' : '系统日历',
           onPressed: openDeviceCalendar,
           icon: const Icon(Icons.event_available_outlined),
         ),
