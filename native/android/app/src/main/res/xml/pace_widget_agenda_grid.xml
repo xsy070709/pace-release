@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/pace_widget_agenda_grid"
+    android:previewLayout="@layout/pace_widget_preview_agenda_grid"
+    android:initialLayout="@layout/pace_widget"
+    android:minWidth="250dp"
+    android:minHeight="230dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="86dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="4"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen"/>

@@ -1,0 +1,44 @@
+services:
+  app:
+    build:
+      context: .
+      additional_contexts:
+        pacecode: ../../pace
+    restart: unless-stopped
+    environment:
+      PACE_CLOUD_DB: /var/lib/pace/cloud.sqlite3
+      PACE_CLOUD_REGISTRATION_MODE: ${PACE_CLOUD_REGISTRATION_MODE:-invitation}
+      PACE_CLOUD_ACCOUNT_LIMIT: ${PACE_CLOUD_ACCOUNT_LIMIT:-50}
+    volumes:
+      - cloud_data:/var/lib/pace
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/healthz', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  caddy:
+    image: caddy:2.11.7
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      PACE_DOMAIN: ${PACE_DOMAIN:?Set PACE_DOMAIN in deploy/cloud/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  cloud_data:
+  caddy_data:
+  caddy_config:

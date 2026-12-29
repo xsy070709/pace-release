@@ -1,0 +1,15 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+.env
+.local/
+/pace-sync.sqlite3*
+/android-bridge/.gradle/
+/android-bridge/local.properties
+/android-bridge/**/build/
+/dist/

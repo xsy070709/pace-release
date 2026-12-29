@@ -1,0 +1,1245 @@
+.pSim {
+  --ink: light-dark(#19212e, #f0f3fc);
+  --mutedInk: light-dark(#6d7686, #b4bcce);
+  --wash: light-dark(#f4f6fa, #282c34);
+  --paper: light-dark(#fff, #191b20);
+  --lineP: light-dark(#e6eaf2, #353940);
+  --accentP: light-dark(#096bea, #74b3ff);
+  --rose: light-dark(#d34753, #ff8088);
+  --blueP: light-dark(#176dd7, #77bbff);
+  --jade: light-dark(#008772, #59d9bc);
+  --violet: light-dark(#7855ca, #bc9dff);
+  --amber: light-dark(#bb620f, #ffb255);
+  --inv: light-dark(white, #14161f);
+  --softP: color-mix(in srgb, var(--accentP) 10%, var(--paper));
+  --serif: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ink) 23%, transparent);
+  box-shadow:
+    0 9px 21px -11px #17274737,
+    0 1px 4px #152d4b0b;
+  border-radius: 31px;
+  width: min(100%, 420px);
+  height: min(100dvh, 882px);
+  overflow: hidden;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  container-type: inline-size;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.pSim * {
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+.pSim *::-webkit-scrollbar {
+  display: none;
+}
+.pSim :where(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+  appearance: auto;
+  letter-spacing: inherit;
+}
+.pSim button {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-transform: none;
+  line-height: inherit;
+  touch-action: manipulation;
+  user-select: none;
+}
+.pSim button:active {
+  filter: brightness(0.89);
+}
+.pSim input,
+.pSim select,
+.pSim textarea {
+  background: var(--paper);
+  border: 1px solid var(--lineP);
+  border-radius: 10px;
+  padding: 8px 9px;
+  min-width: 0;
+  max-width: 100%;
+  accent-color: var(--accentP);
+}
+.pSim :where(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  line-height: 1.4;
+}
+.pSim h2 {
+  font-weight: 680;
+  font-size: 23px;
+}
+.pSim h3 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.pSim b,
+.pSim strong {
+  font-weight: 630;
+}
+.pSim small {
+  font-size: 12px;
+  color: var(--mutedInk);
+}
+.pSim svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.pSim .prow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pSim .push {
+  flex: 1;
+  min-width: 0;
+}
+.pSim .ptrunc {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pSim .ptint {
+  background: color-mix(in srgb, var(--tone) 13%, var(--paper));
+  color: color-mix(in srgb, var(--tone) 78%, var(--ink));
+}
+.pSim .statusP {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 4px 21px 0;
+  font-size: 13px;
+  font-weight: 650;
+  gap: 6px;
+  flex: none;
+}
+.pSim .screenP {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.pSim .pScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+}
+.pSim .phd {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 3px 11px 5px 17px;
+  min-height: 53px;
+  gap: 3px;
+}
+.pSim .phd .pTitle {
+  display: flex;
+  align-items: center;
+  font-size: clamp(19px, 5.65cqw, 24px);
+  font-weight: 680;
+  letter-spacing: -0.55px;
+  min-height: 40px;
+  gap: 4px;
+}
+.pSim .phd .pTitle svg {
+  color: var(--mutedInk);
+}
+.pSim .icoP {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  flex: none;
+  border-radius: 15px;
+}
+.pSim .phd .backP {
+  margin: 0 2px 0 -10px;
+  width: 24px;
+  color: var(--accentP);
+}
+.pSim .todayP {
+  font-size: 13px;
+  min-width: 49px;
+  height: 29px;
+  border-radius: 15px;
+  background: var(--softP);
+  color: var(--accentP);
+  font-weight: 600;
+}
+.pSim .segP {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  flex: none;
+  align-items: center;
+  margin: 0 15px 9px;
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 3px;
+}
+.pSim .segP button {
+  height: 33px;
+  color: var(--mutedInk);
+  font-size: 14px;
+}
+.pSim .segP .onP {
+  color: var(--accentP);
+  background: var(--paper);
+  box-shadow: 0 1px 5px #07132a16;
+  border-radius: 9px;
+  font-weight: 650;
+}
+.isAgenda .pBig,
+.isAgenda .pStrip b,
+.isAgenda .timeP {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.isAgenda .pickerP {
+  border: 1px solid var(--lineP);
+  background: none;
+  border-radius: 20px;
+}
+.pSim .tabsP {
+  border-top: 1px solid var(--lineP);
+  height: 65px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 6px 15px;
+  background: var(--paper);
+  flex: none;
+}
+.pSim .tabsP button {
+  color: var(--mutedInk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+}
+.pSim .tabsP .onP {
+  font-weight: 650;
+  color: var(--accentP);
+}
+.pSim .tabsP button span {
+  height: 25px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  border-radius: 16px;
+}
+.pSim:after {
+  content: '';
+  position: absolute;
+  width: 29%;
+  height: 4px;
+  left: 35.5%;
+  bottom: 6px;
+  border-radius: 10px;
+  background: var(--ink);
+  opacity: 0.78;
+  z-index: 25;
+  pointer-events: none;
+}
+.pSim .floatingP {
+  position: absolute;
+  right: 17px;
+  bottom: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  z-index: 9;
+}
+.pSim .fabP,
+.pSim .locateP {
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--accentP) 23%, transparent);
+  color: var(--inv);
+  background: var(--accentP);
+}
+.pSim .locateP {
+  width: 39px;
+  height: 39px;
+  color: var(--accentP);
+  background: var(--paper);
+  box-shadow: 0 2px 11px #14152224;
+  border: 1px solid var(--lineP);
+}
+.pSim .pastP {
+  opacity: 0.51;
+}
+.pSim .finished {
+  text-decoration: line-through;
+  opacity: 0.52;
+}
+.pSim .pWeekNames,
+.pSim .mRow,
+.pSim .pStrip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.pSim .pWeekNames {
+  padding: 0 6px;
+  align-items: center;
+  color: var(--mutedInk);
+  text-align: center;
+  font-size: 12px;
+  height: 27px;
+  flex: none;
+}
+.pSim .redP {
+  color: var(--rose);
+}
+.pSim .mBody {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-rows: var(--tracks);
+  padding: 0 6px 2px;
+  min-height: 0;
+}
+.pSim .mRow {
+  position: relative;
+  min-height: 0;
+  border-top: 1px solid var(--lineP);
+}
+.pSim .mCell {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: center;
+  padding: 2px 1.5px 4px;
+  gap: 1px;
+  overflow: hidden;
+}
+.pSim .mCell button {
+  width: 100%;
+  flex-shrink: 0;
+}
+.pSim .mDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex: 1;
+}
+.pSim .mDay:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.pSim .mCell.chosenP {
+  background: var(--softP);
+  border-radius: 9px;
+}
+.pSim .mDay b,
+.pSim .pStrip b {
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  font-size: 15px;
+  font-weight: 550;
+  display: block;
+  text-align: center;
+}
+.pSim .mCell .todayDot,
+.pSim .todayDot {
+  background: var(--accentP);
+  font-weight: 650;
+  color: var(--inv);
+}
+.pSim .mDay i,
+.pSim .moreP {
+  font-size: 10px;
+  color: var(--rose);
+  font-style: normal;
+  line-height: 13px;
+}
+.pSim .mChip {
+  display: block;
+  min-height: 15px;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  width: 100%;
+  font-size: clamp(10px, 2.78cqw, 11px);
+  line-height: 15px;
+  border-radius: 4px;
+  font-weight: 520;
+}
+.pSim .mChip.focusP {
+  color: var(--inv);
+  background: var(--tone);
+}
+.pSim .mCell .moreP {
+  width: 100%;
+  height: 19px;
+  min-height: 16px;
+  font-size: 11px;
+  color: var(--accentP);
+  position: relative;
+  z-index: 1;
+  font-weight: 650;
+  flex: 1;
+  max-height: 19px;
+  margin-top: 0px;
+}
+.pSim .mCell:has(.moreP) .mDay {
+  flex: 0 0 auto;
+}
+.pSim .dimP {
+  opacity: 0.39;
+}
+.pSim .spanP {
+  height: 3px;
+  position: absolute;
+  border-radius: 3px;
+  background: var(--tone);
+  pointer-events: none;
+}
+.pSim .peekP {
+  position: relative;
+  flex: none;
+  border-top: 1px solid var(--lineP);
+  padding: 11px 74px 11px 17px;
+  min-height: 126px;
+  background: var(--paper);
+}
+.pSim .peekP .pSum {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+.pSim .peekRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+}
+.pSim .peekRow i {
+  width: 3px;
+  height: 17px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+.pSim .peekRow small {
+  font-size: 11px;
+  min-width: 73px;
+}
+.pSim .peekRow em {
+  font-size: 10px;
+  color: var(--tone);
+  font-style: normal;
+}
+.pSim .yearP {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 9px;
+  padding: 0 12px 9px;
+  flex: 1;
+}
+.pSim .yearP button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 3px;
+}
+.pSim .yearP strong {
+  font-size: 15px;
+  color: var(--accentP);
+  margin-left: 2px;
+}
+.pSim .yearP .yDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  text-align: center;
+  font-size: clamp(8.5px, 2.58cqw, 10.5px);
+  line-height: 1.57;
+}
+.pSim .yDays span:nth-child(-n + 7) {
+  font-size: 0.86em;
+  color: var(--mutedInk);
+  margin-bottom: 2px;
+}
+.pSim .yDays .todayDot {
+  border-radius: 50%;
+}
+.pSim .pStrip {
+  align-items: center;
+  flex: none;
+  text-align: center;
+  padding: 3px 10px 9px;
+}
+.pSim .pStrip button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.pSim .pStrip button.activeP b:not(.todayDot) {
+  background: var(--softP);
+  color: var(--accentP);
+}
+.pSim .pStrip .activeP small {
+  color: var(--accentP);
+  font-weight: 640;
+}
+.pSim .pStrip b {
+  font-size: 16px;
+  width: 29px;
+  line-height: 29px;
+  height: 29px;
+}
+.isAgenda .pStrip {
+  margin: 0 14px;
+  padding: 4px 0 0;
+  border-bottom: 1px solid var(--lineP);
+}
+.isAgenda .pStrip button {
+  gap: 2px;
+  padding: 4px 0 7px;
+}
+.isAgenda .pStrip button b {
+  font-size: 20px;
+  background: none !important;
+  color: var(--ink);
+  border-radius: 0;
+}
+.isAgenda .pStrip button.activeP {
+  box-shadow: inset 0 -3px var(--accentP);
+}
+.isAgenda .pStrip button.activeP b {
+  color: var(--accentP);
+}
+@container (max-width:350px) {
+  .pSim .phd {
+    padding-left: 11px;
+    padding-right: 5px;
+    gap: 0;
+  }
+  .pSim .phd .icoP {
+    width: 28px;
+  }
+  .pSim .phd .backP {
+    margin-left: -6px;
+    width: 22px;
+  }
+
+  .pSim .peekRow {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .pSim .peekP {
+    padding-left: 11px;
+    padding-right: 69px;
+  }
+  .pSim .mCell {
+    padding-left: 1px;
+    padding-right: 1px;
+  }
+}
+
+.pSim .pAg {
+  padding: 0 14px 120px;
+}
+.pSim .pAgDate {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  height: 35px;
+  gap: 8px;
+  padding: 0 11px;
+  background: var(--accentP);
+  border-radius: 8px;
+  color: var(--inv);
+  margin: 11px 0 9px;
+}
+.pSim .pAgDate small {
+  color: inherit;
+}
+.isAgenda .pAgDate {
+  background: var(--softP);
+  border-radius: 0;
+  border-left: 4px solid var(--accentP);
+  margin: 15px 0 9px;
+  color: var(--accentP);
+  height: 49px;
+}
+.isAgenda .pAgDate .pBig {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.pSim .agRow {
+  display: flex;
+  margin: 7px 0;
+  border-radius: 12px;
+  gap: 6px;
+  align-items: center;
+  min-height: 61px;
+  padding: 9px;
+  position: relative;
+}
+.pSim .agRow.ongoingP {
+  padding: 13px 9px;
+  box-shadow: inset 3px 0 var(--tone);
+}
+.pSim .agRow .timeP {
+  font-size: 13px;
+  width: 57px;
+  line-height: 1.6;
+  text-align: center;
+  flex-shrink: 0;
+  border-right: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+  padding-right: 8px;
+}
+.pSim .agRow .timeP small {
+  font-size: 11px;
+  display: block;
+  color: inherit;
+}
+.pSim .agRow button {
+  text-align: left;
+  min-width: 0;
+}
+.pSim .agRow b {
+  font-size: 15px;
+  color: var(--ink);
+  display: block;
+}
+.pSim .agRow .agInfo {
+  font-size: 12px;
+  margin-top: 3px;
+  display: block;
+}
+.pSim .agRow .checkP {
+  width: 30px;
+  text-align: center;
+  height: 40px;
+}
+.pSim .agRow .agTag {
+  font-size: 11px;
+  font-weight: 600;
+  padding-right: 5px;
+}
+.pSim .agNow {
+  width: 100%;
+  color: var(--accentP);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pSim .agNow:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accentP);
+}
+.pSim .agNow i {
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.5;
+}
+.pSim .agNow button {
+  padding: 4px 7px;
+}
+.pSim .noteCue {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 4px;
+  color: var(--accentP);
+  font-size: 13px;
+}
+.pSim .maskP {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: #1017294d;
+  z-index: 18;
+}
+.pSim .sheetP {
+  max-height: 96%;
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 19px 26px;
+  background: var(--paper);
+  box-shadow: 0 -10px 32px #1017291a;
+  overflow: auto;
+  overscroll-behavior: contain;
+  animation: sheetIn 0.17s ease-out;
+}
+@keyframes sheetIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pSim .sheetP {
+    animation: none;
+  }
+}
+.pSim .sheetP .sheetTop {
+  margin-bottom: 9px;
+  gap: 5px;
+}
+.pSim .sheetTop .icoP {
+  background: var(--wash);
+  height: 31px;
+  width: 31px;
+}
+.pSim .sheetP h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.pSim .listP {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  gap: 12px;
+  border-bottom: 1px solid var(--lineP);
+  text-align: left;
+  width: 100%;
+  padding: 9px 2px;
+  font-size: 15px;
+}
+.pSim .listP:last-child {
+  border-bottom: none;
+}
+.pSim .listP .icoP {
+  color: var(--mutedInk);
+}
+.pSim .listP .push {
+  overflow-wrap: anywhere;
+}
+.pSim .listP small {
+  display: block;
+}
+.pSim .pillP {
+  background: var(--softP);
+  font-size: 12px;
+  color: var(--accentP);
+  padding: 7px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.pSim .primaryP,
+.pSim .secondaryP {
+  font-size: 15px;
+  color: var(--inv);
+  background: var(--accentP);
+  height: 44px;
+  flex: 1;
+  border-radius: 13px;
+  font-weight: 630;
+  margin-top: 12px;
+}
+.pSim .secondaryP {
+  color: var(--accentP);
+  background: var(--softP);
+}
+.pSim .warnP {
+  background: color-mix(in srgb, var(--rose) 9%, var(--paper));
+  color: var(--rose);
+  padding: 9px 11px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.pSim .typeP {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.pSim .typeP label {
+  border-radius: 10px;
+  padding: 9px 15px;
+  background: var(--wash);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pSim .typeP input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.pSim .typeP label:has(:checked) {
+  background: var(--softP);
+  color: var(--accentP);
+  font-weight: 640;
+}
+.pSim .editP input[name='title'] {
+  width: 100%;
+  border: none;
+  font-size: 20px;
+  padding: 7px 0;
+  font-weight: 600;
+  border-radius: 0;
+  border-bottom: 1px solid var(--lineP);
+}
+.pSim .fieldsP {
+  display: grid;
+  gap: 9px;
+  margin: 10px 0;
+}
+.pSim .fieldsP label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  min-width: 0;
+}
+.pSim .fieldsP label :is(input, select) {
+  background: var(--wash);
+  border: none;
+  text-align: right;
+  max-width: 78%;
+  font-size: 14px;
+  min-height: 37px;
+}
+.pSim .editP details {
+  padding: 5px 0;
+}
+.pSim .editP summary {
+  color: var(--accentP);
+  cursor: pointer;
+  padding: 4px 0;
+}
+.pSim .editP textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 62px;
+}
+.pSim .editP [hidden] {
+  display: none !important;
+}
+.pSim .projBox {
+  margin: 8px 14px 18px;
+}
+.pSim .projTitle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  gap: 9px;
+  padding: 12px 11px;
+  border-radius: 14px;
+}
+.pSim .projTitle b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+.pSim .projTitle span {
+  font-size: 12px;
+}
+.pSim .treeP {
+  margin-left: 13px;
+  padding-left: 15px;
+  border-left: 1px solid var(--lineP);
+}
+.pSim .treeP .listP {
+  font-size: 14px;
+  gap: 8px;
+  padding: 5px 2px;
+}
+.pSim .treeP .icoP {
+  width: 25px;
+}
+.pSim .projPlan {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 15px;
+  background: var(--wash);
+  border-radius: 16px;
+  padding: 11px 12px 14px;
+  gap: 6px 0;
+  text-align: center;
+}
+.pSim .projPlan button {
+  font-size: 12px;
+  padding: 5px 0;
+  border-radius: 6px;
+  font-weight: 600;
+  overflow: hidden;
+  max-width: 100%;
+}
+.pSim .quadP {
+  margin: 7px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.pSim .qCell {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) 7%, var(--paper));
+  padding: 12px;
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pSim .qDot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 580;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 10px;
+  box-shadow: 0 1px 5px #45322515;
+  background: var(--paper);
+  border-left: 3px solid var(--tone);
+  width: var(--w);
+  max-width: 46%;
+}
+.pSim .qDot small {
+  display: block;
+  color: var(--tone);
+  font-size: 11px;
+}
+.pSim .axisP {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 17px;
+  font-size: 12px;
+  color: var(--mutedInk);
+}
+.pSim .axisP i {
+  height: 1px;
+  background: var(--lineP);
+  flex: 1;
+}
+.pSim .emptyP {
+  color: var(--mutedInk);
+  padding: 20px 1px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.pNotes {
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  overflow: hidden;
+}
+.pNotes :is(.pnTop, .pnRow, .pnBar, .pnActions) {
+  display: flex;
+  align-items: center;
+}
+.pNotes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 40px;
+  gap: 6px;
+  color: inherit;
+  font: inherit;
+  padding: 0 5px;
+  background: none;
+}
+.pNotes svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.pNotes .pnTop {
+  padding: 6px 8px;
+}
+.pNotes .pnTop strong {
+  font-size: 19px;
+  margin: 0 auto 0 4px;
+}
+.pNotes .pnTop button:last-child,
+.pNotes .pnAccent {
+  color: var(--accentP);
+}
+.pNotes .pnDay {
+  flex: none;
+  margin: 2px 15px 0;
+  border-radius: 13px;
+  background: var(--softP);
+  padding: 10px 12px;
+  gap: 12px;
+  font-size: 12px;
+  text-align: left;
+  position: relative;
+}
+.pNotes .pnDay:has(i) {
+  padding-bottom: 24px;
+}
+.pNotes .pnDay i {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accentP) 14%, transparent) 0 calc(6.25% - 1.5px),
+    transparent calc(6.25% - 1.5px) 6.25%
+  );
+}
+.pNotes .pnDay i:after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accentP);
+  margin-left: var(--pnLeft);
+  width: var(--pnWidth);
+}
+.pNotes .pnDay span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  color: var(--mutedInk);
+}
+.pNotes .pnDay span + span {
+  flex: 1;
+  border-left: 3px solid var(--accentP);
+  padding-left: 11px;
+}
+.pNotes .pnDay b {
+  color: var(--ink);
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pNotes .pnDay svg {
+  width: 16px;
+}
+.pNotes .pnBody {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+}
+.pNotes textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 1px 0;
+  min-width: 0;
+  field-sizing: content;
+  overflow: hidden;
+}
+.pNotes .pnTitle {
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.pNotes .pnRow {
+  gap: 9px;
+  min-height: 36px;
+}
+.pNotes .pnRow[data-kind='h'] {
+  margin-top: 14px;
+  font-weight: 650;
+}
+.pNotes .pnRow[data-kind='u']:before {
+  content: '•';
+  color: var(--accentP);
+}
+.pNotes .pnRow input {
+  accent-color: var(--accentP);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  padding: 0;
+}
+.pNotes .pnRow[data-active][data-kind='c'] {
+  background: var(--softP);
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--softP);
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+.pNotes .pnRow[data-kind='c'] {
+  min-height: 42px;
+}
+.pNotes input[type='file'] {
+  display: none;
+}
+.pNotes .pnRow input:checked + textarea {
+  text-decoration: line-through;
+  color: var(--mutedInk);
+}
+.pNotes .pnRow button {
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--mutedInk);
+}
+.pNotes .pnRow[data-active] button {
+  color: var(--accentP);
+}
+.pNotes .pnActions {
+  justify-content: center;
+  gap: 12px;
+  background: var(--wash);
+  border-top: 1px solid var(--lineP);
+  font-size: 13px;
+  color: var(--accentP);
+}
+.pNotes .pnActions button + button:before {
+  content: '';
+  height: 16px;
+  border-left: 1px solid var(--lineP);
+  margin-right: 13px;
+}
+.pNotes .pnActions svg {
+  width: 16px;
+}
+.pNotes .pnBar {
+  justify-content: space-around;
+  padding: 4px 10px;
+  border-top: 1px solid var(--lineP);
+}
+.pNotes .pnBar button[aria-pressed='true'] {
+  color: var(--accentP);
+  border-radius: 11px;
+  background: var(--softP);
+}
+.pNotes .pnShade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 23%, transparent);
+  z-index: 3;
+}
+.pNotes .pnDrawer {
+  height: 100%;
+  width: 83%;
+  background: var(--paper);
+  padding: 12px 13px;
+  animation: pnSlide 0.18s ease-out;
+  overflow: auto;
+}
+@keyframes pnSlide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+.pNotes .pnDrawer button {
+  width: 100%;
+  justify-content: start;
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding: 8px 12px;
+  gap: 10px;
+}
+.pNotes .pnDrawer button[aria-current] {
+  color: var(--accentP);
+  background: var(--softP);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.pNotes .pnDrawer h3 {
+  margin: 14px 12px 8px;
+  font-size: 17px;
+}
+.pNotes .pnDrawer hr {
+  border: 0;
+  border-top: 1px solid var(--lineP);
+  margin: 12px 0;
+}
+.pNotes .pnMedia {
+  width: 25%;
+  background: var(--wash);
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.pNotes .pnMedia :is(img, video) {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.pNotes .pnZoom {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.pNotes .pnZoom :is(img, video, audio) {
+  max-width: 94%;
+  max-height: 75%;
+}

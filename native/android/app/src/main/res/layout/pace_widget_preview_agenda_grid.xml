@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="8dp"
+    android:background="@drawable/pace_widget_card">
+    <TextView android:layout_width="match_parent" android:layout_height="30dp"
+        android:gravity="center_vertical" android:fontFamily="sans-serif-medium"
+        android:text="日程视图" android:textSize="15sp" android:textColor="@color/pace_widget_ink"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="24dp"
+        android:paddingStart="31dp" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="27" android:textSize="10sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="今天" android:textSize="10sp" android:textColor="@color/pace_widget_ink"
+            android:background="@drawable/pace_widget_agenda_grid_piece" android:backgroundTint="@color/pace_widget_border"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="29" android:textSize="10sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="30" android:textSize="10sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="31" android:textSize="10sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="1" android:textSize="10sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:gravity="center" android:text="2" android:textSize="10sp" android:textColor="@color/pace_widget_secondary"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="18dp" android:orientation="horizontal">
+        <TextView android:layout_width="31dp" android:layout_height="match_parent"
+            android:text="全天" android:textSize="9sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2"
+            android:gravity="center" android:text="跨天布展" android:textSize="9sp" android:textColor="@color/pace_widget_grid_event_ink"
+            android:background="@drawable/pace_widget_agenda_grid_piece" android:backgroundTint="@color/pace_widget_grid_band"/>
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="5"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="140dp">
+        <TextView android:layout_width="30dp" android:layout_height="24dp"
+            android:text="08:00" android:textSize="9sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="30dp" android:layout_height="24dp" android:layout_marginTop="38dp"
+            android:text="11:00" android:textSize="9sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="30dp" android:layout_height="24dp" android:layout_marginTop="76dp"
+            android:text="14:00" android:textSize="9sp" android:textColor="@color/pace_widget_secondary"/>
+        <TextView android:layout_width="30dp" android:layout_height="24dp" android:layout_marginTop="114dp"
+            android:text="17:00" android:textSize="9sp" android:textColor="@color/pace_widget_secondary"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="31dp"
+            android:background="@color/pace_widget_border"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="31dp"
+            android:layout_marginTop="38dp" android:background="@color/pace_widget_border"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="31dp"
+            android:layout_marginTop="76dp" android:background="@color/pace_widget_border"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="31dp"
+            android:layout_marginTop="114dp" android:background="@color/pace_widget_border"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+            android:layout_marginStart="31dp" android:orientation="horizontal">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:layout_width="match_parent" android:layout_height="22dp" android:layout_marginTop="20dp"
+                    android:layout_marginEnd="2dp" android:gravity="center" android:text="巡检" android:textSize="9sp"
+                    android:textColor="@color/pace_widget_grid_event_ink" android:background="@drawable/pace_widget_agenda_grid_piece"
+                    android:backgroundTint="@color/pace_widget_grid_event"/>
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:layout_width="match_parent" android:layout_height="31dp" android:layout_marginTop="38dp"
+                    android:layout_marginEnd="2dp" android:gravity="center" android:text="讨论" android:textSize="9sp"
+                    android:textColor="@color/pace_widget_grid_event_ink" android:background="@drawable/pace_widget_agenda_grid_piece"
+                    android:backgroundTint="@color/pace_widget_grid_event"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="59dp"
+                    android:background="@color/pace_widget_grid_now"/>
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="74dp"
+                    android:layout_marginEnd="2dp" android:gravity="center" android:text="评审" android:textSize="9sp"
+                    android:textColor="@color/pace_widget_grid_event_ink" android:background="@drawable/pace_widget_agenda_grid_piece"
+                    android:backgroundTint="@color/pace_widget_grid_event"/>
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

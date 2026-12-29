@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pace_widget_surface">#EDF4FF</color>
+    <color name="pace_widget_ink">#162335</color>
+    <color name="pace_widget_secondary">#43556D</color>
+    <color name="pace_widget_border">#CADAF1</color>
+    <string name="pace_widget_agenda">步调 · 今日日程</string>
+    <string name="pace_widget_agenda_grid">步调 · 日程视图</string>
+    <string name="pace_widget_tasks">步调 · 待办清单</string>
+    <string name="pace_widget_deadlines">步调 · 截止日期</string>
+    <string name="pace_widget_countdowns">步调 · 倒数日</string>
+</resources>

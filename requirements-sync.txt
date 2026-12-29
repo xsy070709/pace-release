@@ -1,0 +1,3 @@
+Radicale>=3.5.10,<4
+icalendar>=6.1,<8
+tzdata>=2025.1

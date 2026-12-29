@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pace_widget_preview_due">#FFBC89</color>
+    <color name="pace_widget_grid_event">#79B8EF</color>
+    <color name="pace_widget_grid_band">#B1A2EE</color>
+    <color name="pace_widget_grid_event_ink">#182435</color>
+    <color name="pace_widget_grid_now">#FF9B9B</color>
+</resources>

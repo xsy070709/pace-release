@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pace_widget_surface">#202B3C</color>
+    <color name="pace_widget_ink">#F2F6FD</color>
+    <color name="pace_widget_secondary">#C0CDE0</color>
+    <color name="pace_widget_border">#42536D</color>
+</resources>

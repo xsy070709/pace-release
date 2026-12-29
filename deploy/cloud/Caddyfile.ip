@@ -1,0 +1,12 @@
+{
+    default_sni {$PACE_DOMAIN}
+}
+
+{$PACE_DOMAIN} {
+    tls {
+        issuer acme {
+            profile shortlived
+        }
+    }
+    reverse_proxy app:8080
+}

@@ -1,0 +1,4 @@
+services:
+  caddy:
+    volumes:
+      - ./Caddyfile.ip:/etc/caddy/Caddyfile:ro

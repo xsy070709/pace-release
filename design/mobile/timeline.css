@@ -1,0 +1,726 @@
+html,
+body {
+  margin: 0;
+}
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: light-dark(#edf1f7, #101115);
+}
+.pSim {
+  box-sizing: border-box;
+  --blueP: light-dark(#1667cd, #77bbff);
+  --accentP: light-dark(#096be6, #75b7ff);
+}
+.pSim .phd {
+  min-height: 49px;
+}
+.pSim .segP {
+  margin-bottom: 6px;
+}
+.pSim .tabsP button {
+  font-size: 12px;
+}
+.pSim .tabsP .onP span {
+  background: var(--softP);
+}
+.pSim .pStrip {
+  padding-bottom: 6px;
+}
+.pSim .pStrip button {
+  gap: 2px;
+  min-height: 45px;
+}
+.pSim .pStrip button.activeP b {
+  font-weight: 680;
+}
+.pSim .pStrip button:not(.activeP) .todayDot {
+  color: var(--accentP);
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--accentP);
+}
+.pSim .pStrip button.activeP b:not(.todayDot) {
+  background: var(--accentP);
+  color: var(--inv);
+}
+.pSim .projectBand {
+  display: flex;
+  position: relative;
+  align-items: center;
+  flex: none;
+  padding: 0 7px 4px 0;
+}
+.lineLabel {
+  font-size: 10.5px;
+  color: var(--mutedInk);
+  width: 42px;
+  text-align: center;
+}
+.projectRail {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-content: center;
+  height: 100%;
+  color: var(--mutedInk);
+  font-size: 11px;
+}
+.projectRail .spanP {
+  height: 4px;
+}
+.pSim .tlP {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--lineP);
+  overflow-anchor: none;
+}
+.timeBoard {
+  position: relative;
+  margin-left: 42px;
+  margin-right: 7px;
+  height: calc(var(--step) * 24);
+  user-select: none;
+}
+.hrP {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--lineP);
+  pointer-events: none;
+}
+.hrP span {
+  position: absolute;
+  transform: translateY(-55%);
+  right: calc(100% + 6px);
+  font-size: 11px;
+  color: var(--mutedInk);
+}
+.hrP:after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--step) / 2 - 1px);
+  border-top: 1px dashed var(--lineP);
+  opacity: 0.62;
+  content: '';
+}
+.pSim .timeCol {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  box-shadow: inset 1px 0 0 var(--lineP);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.pSim .timeCol.chosenP {
+  background: color-mix(in srgb, var(--accentP) 4%, transparent);
+}
+.pSim .tEvent {
+  position: absolute;
+  z-index: 2;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.32;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 3px solid var(--tone);
+  padding: 6px 2px 2px 4px;
+  border-radius: 7px;
+  touch-action: none;
+  cursor: grab;
+  box-shadow: 0 0 0 1px var(--paper);
+  -webkit-touch-callout: none;
+}
+.tEvent .tTxt {
+  display: block;
+  overflow: hidden;
+  max-height: 100%;
+  max-width: 100%;
+  word-break: break-all;
+  pointer-events: none;
+}
+.tEvent .tTxt b {
+  font-size: clamp(11px, 3.08cqw, 13px);
+  display: block;
+  line-height: 1.36;
+}
+.tEvent:not(.dayP) .tTxt b {
+  max-width: 2.5em;
+}
+.tEvent small {
+  font-size: 10px;
+  display: block;
+  margin-top: 4px;
+  color: inherit;
+}
+.tEvent small.belowScan {
+  margin-top: 22px;
+}
+.tEvent .pDesc {
+  display: block;
+  padding: 0 9px 0 11px;
+  border-left: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.pSim .dayP {
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.pSim .dayP .tTxt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+.pSim .dayP .tTxt b {
+  font-size: 15px;
+}
+.pSim .dayP .tTxt small {
+  font-size: 12px;
+}
+.pSim .dayP.twinP {
+  padding: 9px;
+}
+.dayP.twinP .tTxt {
+  display: block;
+}
+.pSim .dayP.twinP .tTxt b {
+  font-size: 14px;
+}
+.pSim .dayP.twinP .pDesc {
+  padding: 5px 0 0;
+  border: none;
+  font-size: 12px;
+}
+.pSim .twinP:not(.dayP) {
+  padding: 7px 0 0;
+  border-left-width: 2px;
+  text-align: center;
+  align-items: center;
+}
+.twinP:not(.dayP) .tTxt b {
+  max-width: 1.2em;
+}
+.pSim .tEvent.brief {
+  padding: 1px 2px;
+}
+.pSim .tEvent.brief b {
+  font-size: 11px;
+  max-width: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.pSim .brief .pDesc,
+.pSim .brief small {
+  display: none;
+}
+.pSim .tEvent.picked {
+  box-shadow:
+    0 0 0 1.7px var(--tone),
+    0 3px 8px #183f6330;
+  z-index: 6;
+}
+.pSim .tEvent.picked:not(.ghostP) {
+  background: color-mix(in srgb, var(--tone) 20%, var(--paper));
+}
+.pSim .ghostP {
+  border: 2px dashed var(--accentP);
+  z-index: 7;
+  border-radius: 7px;
+  color: var(--accentP);
+  background: var(--softP);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.pSim .ghostP.picked {
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.pSim .ghostP b {
+  pointer-events: none;
+  max-width: 100%;
+  overflow: hidden;
+}
+.knobP {
+  position: absolute;
+  height: min(17px, 39%);
+  left: 0;
+  right: 0;
+  cursor: ns-resize;
+  display: grid;
+  justify-content: center;
+}
+.knobP:after {
+  content: '';
+  height: 4px;
+  width: clamp(8px, 3.5cqw, 15px);
+  background: var(--tone);
+  border: 1px solid var(--paper);
+  border-radius: 6px;
+  opacity: 0;
+}
+.knobP:first-child {
+  top: -5px;
+  align-content: start;
+  padding-top: 3px;
+}
+.knobP:last-child {
+  bottom: -5px;
+  align-content: end;
+  padding-bottom: 3px;
+}
+/* A hidden resize target must not intercept a tap on the next free slot. */
+.tEvent:not(.dayP, .picked) .knobP:first-child {
+  top: 0;
+  padding-top: 0;
+}
+.tEvent:not(.dayP, .picked) .knobP:last-child {
+  bottom: 0;
+  padding-bottom: 0;
+}
+.dayP .knobP {
+  height: min(22px, 40%);
+  left: 14%;
+  right: 14%;
+}
+.dayP .knobP:after {
+  width: 28px;
+  opacity: 0.7;
+}
+.tEvent:is(.picked, :hover, :focus) .knobP:after {
+  opacity: 1;
+}
+.tEvent.picked .knobP:after {
+  height: 6px;
+}
+.pSim .tEvent.movingP {
+  opacity: 0.97;
+  z-index: 9;
+  box-shadow:
+    0 3px 15px #17274638,
+    inset 0 0 0 1px var(--tone);
+  cursor: grabbing;
+}
+.pSim .tEvent.denied {
+  background: color-mix(in srgb, var(--rose) 18%, var(--paper));
+  color: var(--rose);
+  border-color: var(--rose);
+}
+.movePreview {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  z-index: 16;
+  border-radius: 12px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-weight: 650;
+  box-shadow: 0 4px 9px #15274120;
+  background: var(--accentP);
+  color: var(--inv);
+}
+.movePreview.denied {
+  background: var(--rose);
+}
+.scanP {
+  position: absolute;
+  left: 0;
+  right: 9px;
+  height: 1.5px;
+  background: var(--rose);
+  z-index: 4;
+  pointer-events: none;
+}
+.scanP:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  background: var(--rose);
+  border-radius: 50%;
+}
+.scanP span {
+  position: absolute;
+  right: calc(100% + 5px);
+  transform: translateY(-50%);
+  font-size: 11px;
+  background: var(--paper);
+  color: var(--rose);
+  font-weight: bold;
+  padding: 2px 0;
+}
+.scanP button {
+  pointer-events: auto;
+  position: absolute;
+  right: -10px;
+  transform: translateY(-50%);
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: var(--rose);
+  border: 1px solid color-mix(in srgb, var(--rose) 35%, var(--paper));
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 2px 5px #2b161415;
+}
+.dockP,
+.pickedDock {
+  flex: none;
+  background: var(--paper);
+  border-top: 1px solid var(--lineP);
+  box-shadow: 0 -5px 14px #19325708;
+  z-index: 7;
+}
+.dockP {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 14px;
+}
+.pickedDock .dockP {
+  border: 0;
+  box-shadow: none;
+  padding: 7px 13px 2px;
+  min-height: 54px;
+}
+.pSim .dismiss {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--mutedInk);
+}
+.pSim .dockInfo {
+  display: grid;
+  text-align: left;
+  gap: 1px;
+}
+.pSim .dockInfo span {
+  font-size: 13px;
+  color: var(--accentP);
+  font-weight: 550;
+}
+.dockRemark {
+  margin: 1px 13px 1px 54px;
+  font-size: 12px;
+  color: var(--mutedInk);
+}
+.dockRemark.clash {
+  color: var(--amber);
+}
+.nudges {
+  display: flex;
+  gap: 6px;
+  padding: 7px 12px 10px;
+}
+.pSim .nudges button {
+  flex: 1;
+  font-size: 12px;
+  background: var(--softP);
+  color: var(--accentP);
+  border-radius: 11px;
+  min-height: 34px;
+}
+.pSim .dockAdd {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  min-height: 43px;
+  border-radius: 24px;
+  background: var(--accentP);
+  color: var(--inv);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 3px 9px #2267d321;
+  flex: none;
+}
+.pSim .queueP {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  color: var(--accentP);
+  text-align: left;
+  position: relative;
+  touch-action: none;
+}
+.queueP em {
+  font-weight: 640;
+  font-style: normal;
+}
+.queueP b {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.queueP .handleP {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 18px);
+  width: 36px;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--lineP);
+}
+.pSim .handleP {
+  height: 4px;
+  width: 36px;
+  background: var(--lineP);
+  border-radius: 3px;
+  margin: 0 auto 10px;
+  touch-action: none;
+}
+.pSim .pSum {
+  touch-action: none;
+}
+.pSim .toastP {
+  position: absolute;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 26;
+  box-shadow: 0 4px 16px #06183319;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 17px;
+  font-size: 13px;
+  padding: 8px 14px;
+  max-width: 94%;
+  width: max-content;
+  pointer-events: none;
+}
+.toastP button {
+  pointer-events: auto;
+  border-left: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  padding: 2px 0 2px 12px;
+  color: var(--paper);
+  font-weight: 650;
+}
+.pSim:has(.pickedDock) .toastP,
+.pSim:has(.tlP) .toastP {
+  bottom: auto;
+  top: 12px;
+}
+.pSim .projHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.projHead .projTitle {
+  flex: 1;
+  min-width: 0;
+}
+.projTitle .push {
+  overflow-wrap: anywhere;
+}
+.pSim .lineSwitch {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 2px;
+  font-size: 12px;
+  color: var(--mutedInk);
+}
+.lineSwitch i {
+  width: 36px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--mutedInk) 38%, var(--paper));
+}
+.lineSwitch i:before {
+  display: block;
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px #0002;
+}
+.lineSwitch[aria-checked='true'] i {
+  background: var(--accentP);
+}
+.lineSwitch[aria-checked='true'] i:before {
+  margin-left: auto;
+}
+.swatch {
+  height: 4px;
+  width: 22px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+.pSim form .when {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.pSim .when label {
+  background: var(--wash);
+  padding: 6px 10px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+}
+.pSim .when input {
+  font-size: 17px;
+  width: 100%;
+  padding: 2px;
+  max-width: none;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.pSim .when label:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--accentP);
+  color: var(--accentP);
+}
+.pSim .when input:focus {
+  outline: none;
+}
+.pSim .fieldsP .presets {
+  display: flex;
+  gap: 7px;
+}
+.presets button {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--mutedInk);
+  font-size: 12px;
+}
+.presets button.on {
+  background: var(--softP);
+  color: var(--accentP);
+  font-weight: 650;
+}
+.formBtns {
+  position: sticky;
+  bottom: -26px;
+  padding: 0 0 10px;
+  background: var(--paper);
+}
+.pSim .editP {
+  margin-bottom: -10px;
+}
+.pSim .editP input[type='text']:focus {
+  outline-offset: 2px;
+}
+.pSim .editP .warnP {
+  font-size: 12px;
+}
+@media (max-width: 540px) {
+  .pSim {
+    height: 100dvh;
+    max-width: none;
+    width: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pSim:after {
+    display: none;
+  }
+  .pSim .tabsP {
+    height: 63px;
+    padding-bottom: 7px;
+  }
+}
+@media (max-height: 750px) {
+  .pSim .statusP {
+    display: none;
+  }
+  .pSim .phd {
+    min-height: 44px;
+  }
+  .pSim .segP {
+    margin-bottom: 2px;
+  }
+  .pSim .tabsP {
+    height: 57px;
+    padding: 4px 4px 6px;
+  }
+  .pSim:after {
+    display: none;
+  }
+  .pSim .peekP {
+    min-height: 98px;
+    padding-top: 6px;
+    padding-bottom: 5px;
+  }
+  .pSim .peekRow {
+    height: 27px;
+  }
+  .pSim .yearP {
+    overflow: auto;
+  }
+  .pSim .quadP {
+    min-height: 0;
+  }
+  .pSim .qCell {
+    padding: 7px 9px;
+  }
+  .pSim .qDot {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+}
+@container (max-width:350px) {
+  .pSim .dockP {
+    gap: 6px;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  .pSim .nudges {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+  .pSim .nudges button {
+    font-size: 11px;
+  }
+  .pSim .qDot small {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .pSim .tEvent:not(.dayP) .tTxt small {
+    font-size: 9px;
+  }
+  .pSim .tEvent:not(.dayP, .twinP) {
+    padding-left: 2px;
+    padding-right: 0;
+  }
+  .pSim .twinP:not(.dayP) {
+    border-left-width: 1px;
+  }
+  .pSim .twinP:not(.dayP) .tTxt b {
+    font-size: 10px;
+  }
+  .pSim .lineSwitch {
+    flex-direction: column-reverse;
+    gap: 2px;
+  }
+}

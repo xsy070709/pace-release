@@ -1,0 +1,39 @@
+[Setup]
+AppId=com.pace.pace.windows
+AppName=步调 PACE
+AppVersion=__SEMVER__
+AppVerName=步调 PACE __VERSION__
+AppPublisher=PACE
+VersionInfoVersion=__FILE_VERSION__
+DefaultDirName={localappdata}\Programs\PACE-Native
+DefaultGroupName=步调 PACE
+DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+OutputDir=.
+OutputBaseFilename=PACE-Windows-x64-__FILENAME_VERSION__-Setup
+SetupIconFile=__ICON__
+UninstallDisplayIcon={app}\pace.exe
+Compression=lzma2
+SolidCompression=yes
+WizardStyle=modern
+CloseApplications=yes
+RestartApplications=no
+SetupLogging=yes
+
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "Create a desktop shortcut / 创建桌面快捷方式"; GroupDescription: "Shortcuts / 快捷方式"
+
+[Files]
+Source: "Windows\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Icons]
+Name: "{autoprograms}\PACE 步调"; Filename: "{app}\pace.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\PACE 步调"; Filename: "{app}\pace.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\pace.exe"; Description: "Launch PACE / 启动步调"; Flags: nowait postinstall skipifsilent
